@@ -6,10 +6,10 @@ Jedná se o jednoduchou a funkční pokladnu, kde uživatel zadá <b>cena za jed
 
 1. Otevřeme projektu v patřičném IDE.
 2. Zkontrolujeme, že obsahuje soubory:
-   - index.html
-   - style.css
-   - script.js
-   - README.md
+    - index.html
+    - style.css
+    - script.js
+    - README.md
 3. Otevřeme soubor index.html v internetovém prohlížeči.
 4. Vyplníme formulář a klikneme na Vypočítat cenu.
 
