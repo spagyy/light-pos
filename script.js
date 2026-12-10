@@ -1,39 +1,57 @@
 
 const form = document.getElementById("calculatorForm");
 
-const priceInput = document.getElementById("price");
-const quantityInput = document.getElementById("quantity");
-const discountInput = document.getElementById("discount");
+const ageInput = document.getElementById("age");
+const studentInput = document.getElementById("student");
+const dayInput = document.getElementById("day");
 
 const error = document.getElementById("error");
 const result = document.getElementById("result");
+
+const subtotalOutput = document.getElementById("subtotal");
+const discountOutput = document.getElementById("discountAmount");
 const totalOutput = document.getElementById("total");
 
-function calculateTotal(price, quantity, discount) {
+function basePriceFor(day) {
 
-    if (!Number.isFinite(price) || price < 0) {
-        return "Cena musí být číslo větší nebo rovno 0.";
+    if (day === "weekday") {
+        return 200;
     }
 
-    if (!Number.isInteger(quantity) || quantity < 1) {
-        return "Počet kusů musí být celé číslo větší nebo rovno 1.";
+    if (day === "weekend") {
+        return 250;
     }
 
-    if (!Number.isFinite(discount) || discount < 0 || discount > 100) {
-        return "Sleva musí být číslo od 0 do 100.";
+    throw new Error("Neplatný den návštěvy.");
+}
+
+function priceFor(age, isStudent, day) {
+
+    if (!Number.isInteger(age) || age < 0) {
+        throw new Error("Věk musí být celé číslo větší nebo rovno 0.");
     }
 
-    const subtotal = price * quantity;
+    if (typeof isStudent !== "boolean") {
+        throw new Error("Neplatný studentský status.");
+    }
 
-    const discountAmount = subtotal * discount / 100;
+    const basePrice = basePriceFor(day);
 
-    const total = subtotal - discountAmount;
+    let discount = 0;
 
-    return {
-        subtotal: subtotal,
-        discountAmount: discountAmount,
-        total: total
-    };
+    if (age < 6) {
+        discount = 100;
+    } else if (age <= 17) {
+        discount = 50;
+    } else if (age <= 26 && isStudent) {
+        discount = 25;
+    } else if (age >= 65) {
+        discount = 30;
+    }
+
+    const total = basePrice - (basePrice * discount / 100);
+
+    return total;
 }
 
 function formatPrice(number) {
@@ -52,28 +70,37 @@ form.addEventListener("submit", function(event) {
     error.textContent = "";
     result.style.display = "none";
 
-    const priceText = priceInput.value.trim();
-    const quantityText = quantityInput.value.trim();
-    const discountText = discountInput.value.trim();
+    const ageText = ageInput.value.trim();
 
-    if (priceText === "" || quantityText === "" || discountText === "") {
-        error.textContent = "Vyplň všechna vstupní pole.";
+    if (ageText === "") {
+        error.textContent = "Vyplň věk návštěvníka.";
         return;
     }
 
-    const price = Number(priceText);
-    const quantity = Number(quantityText);
-    const discount = Number(discountText);
+    const age = Number(ageText);
+    const isStudent = studentInput.checked;
+    const day = dayInput.value;
 
-    const calculation = calculateTotal(price, quantity, discount);
+    try {
 
-    if (typeof calculation === "string") {
-        error.textContent = calculation;
-        return;
+        const subtotal = basePriceFor(day);
+
+        const total = priceFor(age, isStudent, day);
+
+        const discountAmount = subtotal - total;
+
+        subtotalOutput.textContent = formatPrice(subtotal);
+
+        discountOutput.textContent = formatPrice(discountAmount);
+
+        totalOutput.textContent = formatPrice(total);
+
+        result.style.display = "block";
+
+    } catch (errorMessage) {
+
+        error.textContent = errorMessage.message;
+
     }
-
-    totalOutput.textContent = formatPrice(calculation.total);
-
-    result.style.display = "block";
 
 });
