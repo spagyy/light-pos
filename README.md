@@ -1,50 +1,91 @@
-# Light POS
+
+# Pokladna – výpočet ceny vstupenky
+
 ## Popis projektu
-Jedná se o jednoduchou a funkční pokladnu, kde uživatel zadá <b>cena za jeden kus, počet kusů a případná slevu</b>. Poté co uživatle zadá všechny potředné údaje webová stránka mu dá finální cenu.
 
-## Spuštění aplikace
+Webová aplikace vypočítá cenu vstupenky podle věku návštěvníka, studentského statusu a dne v týdnu.
 
-1. Otevřeme projektu v patřičném IDE.
-2. Zkontrolujeme, že obsahuje soubory:
-    - index.html
-    - style.css
-    - script.js
-    - README.md
-3. Otevřeme soubor index.html v internetovém prohlížeči.
-4. Vyplníme formulář a klikneme na Vypočítat cenu.
+Aplikace zobrazí:
+- Sumu bez slevy.
+- Výši slevy.
+- Konečnou cenu.
 
-## Použitý vzorec
+## Postup spuštění
 
-Cena před slevou = cena jednoho kusu × počet kusů
+1. Otevřu složku projektu v IDE.
+2. Najdu soubor index.html.
+3. Otevřu ho ve webovém prohlížeči.
+4. Zadám věk návštěvníka.
+5. Označím, jestli jsem student.
+6. Vyberu den návštěvy.
+7. Kliknu na Vypočítat cenu.
 
-Hodnota slevy = cena před slevou × sleva / 100
+## Pravidla výpočtu
 
-Konečná cena = cena před slevou - hodnota slevy
+Základní cena:
+- Všední den: 200 Kč.
+- Víkend: 250 Kč.
 
-## Testování
+Slevy podle věku:
+- Méně než 6 let: 100 %.
+- 6 až 17 let: 50 %.
+- 18 až 26 let: student má slevu 25 %.
+- 27 až 64 let: bez slevy.
+- 65 let a více: 30 %.
 
-| Cena | Kusy | Sleva | Výsledek |
-|------|------|-------|----------|
-| 200 | 3 | 15 | 510,00 Kč |
-| 49.90 | 2 | 0 | 99,80 Kč |
-| 100 | 1 | 100 | 0,00 Kč |
-| 0 | 5 | 20 | 0,00 Kč |
-| -10 | 2 | 5 | Chyba ceny |
-| 50 | 0 | 10 | Chyba počtu kusů |
-| 50 | 1.5 | 10 | Chyba počtu kusů |
-| 50 | 2 | 120 | Chyba slevy |
-| Prázdné | 2 | 10 | Chybová zpráva |
-| Text | 2 | 10 | Chybová zpráva |
+Studentská sleva platí pouze pro věk 18 až 26 let.
+
+Děti mladší 6 let mají vstup zdarma bez ohledu na studentský status.
+
+## Použité funkce
+
+### basePriceFor(day)
+
+Vrací základní cenu podle dne návštěvy.
+
+### priceFor(age, isStudent, day)
+
+Kontroluje vstupy a vypočítá konečnou cenu vstupenky.
+
+Pokud jsou vstupy neplatné, vrátí řízenou chybu pomocí Error.
+
+## Použité vzorce
+
+Suma bez slevy = základní cena
+
+Výše slevy = suma bez slevy × sleva / 100
+
+Konečná cena = suma bez slevy - výše slevy
+
+## Hraniční testy
+
+| Věk | Student | Den | Očekávaná cena |
+|---|---|---|---|
+| 5 | Ne | Všední den | 0 Kč |
+| 6 | Ne | Všední den | 100 Kč |
+| 17 | Ne | Víkend | 125 Kč |
+| 18 | Ano | Všední den | 150 Kč |
+| 18 | Ne | Všední den | 200 Kč |
+| 26 | Ano | Víkend | 187,50 Kč |
+| 27 | Ano | Všední den | 200 Kč |
+| 64 | Ne | Víkend | 250 Kč |
+| 65 | Ne | Všední den | 140 Kč |
+| 65 | Ano | Víkend | 175 Kč |
+
+Další testy:
+- Věk -1: chyba.
+- Věk 20,5: chyba.
+- Prázdný věk: chyba.
+- Neplatný den návštěvy: chyba.
 
 ## Známá omezení
 
-- Pokladna počítá/pracuje pouze s českými korunami.
-- Výsledky se zobrazují na dvě desetinná místa.
-- Aplikace neukládá historii nákupů.
-- Aplikace neodesílá žádné údaje na server.
+Aplikace používá pevně stanovené ceny.
+Studentská sleva platí pouze pro věk 18 až 26 let.
+Věk musí být celé nezáporné číslo.
 
 ## Použití AI a cizích zdrojů
-
 Při tvorbě projektu bylo použito HTML, CSS a JS.
 
 https://www.w3schools.com/
+
