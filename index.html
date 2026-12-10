@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LightPOS</title>
+    <title>Pokladna - cena vstupenky</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,18 +12,21 @@
 <div class="container">
 
     <h1>Pokladna</h1>
-    <p>Vyplň údaje a vypočítej cenu nákupu.</p>
+    <p>Výpočet ceny vstupenky</p>
 
     <form id="calculatorForm" novalidate>
 
-        <label for="price">Cena jednoho kusu (Kč)</label>
-        <input type="text" id="price" placeholder="Např. 200">
+        <label for="age">Věk návštěvníka</label>
+        <input type="text" id="age" placeholder="Např. 20">
 
-        <label for="quantity">Počet kusů</label>
-        <input type="text" id="quantity" placeholder="Např. 1">
+        <label for="student">Jsem student</label>
+        <input type="checkbox" id="student">
 
-        <label for="discount">Sleva (%)</label>
-        <input type="text" id="discount" placeholder="Např. 25">
+        <label for="day">Den návštěvy</label>
+        <select id="day">
+            <option value="weekday">Všední den</option>
+            <option value="weekend">Víkend</option>
+        </select>
 
         <button type="submit">Vypočítat cenu</button>
 
@@ -32,12 +35,29 @@
     <div id="error" class="error"></div>
 
     <div id="result" class="result">
-        <p class="finalPrice">
-            Konečná cena: <span id="total"></span>
+
+        <h2>Výsledek výpočtu</h2>
+
+        <p>
+            Suma bez slevy:
+            <span id="subtotal"></span>
         </p>
+
+        <p>
+            Sleva:
+            <span id="discountAmount"></span>
+        </p>
+
+        <p class="finalPrice">
+            Konečná cena:
+            <span id="total"></span>
+        </p>
+
     </div>
+
 </div>
 
 <script src="script.js"></script>
+
 </body>
 </html>
